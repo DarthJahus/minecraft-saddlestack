@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 
 public class SaddleStack implements ModInitializer {
 
-	static int SADDLE_MAX_STACK_SIZE = 16;
+	static public int SADDLE_MAX_STACK_SIZE = 16;
 
 	public static final String MOD_ID = "saddlestack";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
