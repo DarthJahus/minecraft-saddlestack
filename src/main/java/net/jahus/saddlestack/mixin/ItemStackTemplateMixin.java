@@ -15,17 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Vanilla clients strict-validate ItemStackTemplate against their own item defaults,
- * where enchanted books max out at 1: a bundled book stack fails to deserialize there
- * and crashes the render thread. Stamp the modded max stack size onto every book
+ * where saddles max out at 1: a bundled saddle stack fails to deserialize there
+ * and crashes the render thread. Stamp the modded max stack size onto every saddle
  * template so vanilla clients can validate it. Inventory stacks need no stamp: their
  * sync codec decodes without strict validation.
  */
 @Mixin(ItemStackTemplate.class)
 public abstract class ItemStackTemplateMixin {
 	@Inject(method = "fromStack", at = @At("RETURN"), cancellable = true)
-	private static void enchantedBookStack$stampMaxStackSize(ItemStack itemStack, CallbackInfoReturnable<ItemStackTemplate> cir) {
+	private static void saddleStack$stampMaxStackSize(ItemStack itemStack, CallbackInfoReturnable<ItemStackTemplate> cir) {
 		ItemStackTemplate template = cir.getReturnValue();
-		if (template.item().value() != Items.ENCHANTED_BOOK) {
+		if (template.item().value() != Items.SADDLE) {
 			return;
 		}
 
